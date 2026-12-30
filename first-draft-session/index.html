@@ -26,7 +26,8 @@
     a:visited { color: #D9B48A; }
     a:hover { color: var(--paper); }
     a:active { color: var(--paper); }
-    .nav a, .nav-drawer a, footer a, .hero-cta, .btn { color: inherit; }
+    .nav a:not(.nav-cta), .nav-drawer a:not(.nav-drawer-cta), footer a { color: inherit; }
+    .nav .nav-cta, .nav-drawer .nav-drawer-cta { color: var(--ink); }
 
     .fds-hero { max-width: 960px; margin: 0 auto; padding: 128px 32px 28px; position: relative; }
     .fds-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 30%, rgba(232,166,107,0.12), transparent 55%); pointer-events: none; }
@@ -45,7 +46,7 @@
     .gets { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 0; max-width: 780px; }
     .gets li { position: relative; padding: 16px 0 16px 40px; border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.5; color: var(--t-mid); }
     .gets li:first-child { border-top: none; }
-    .gets li::before { content: ''; position: absolute; left: 6px; top: 21px; width: 11px; height: 11px; border-right: 2px solid var(--amber); border-bottom: 2px solid var(--amber); transform: rotate(45deg); background: none; }
+    .gets li::before { content: ''; position: absolute; left: 6px; top: 19px; width: 6px; height: 12px; border-right: 2px solid var(--amber); border-bottom: 2px solid var(--amber); transform: rotate(40deg); background: none; }
     .gets li b { color: var(--paper); font-weight: 600; }
 
     /* the sample: typed notes on the left, the draft on the right, as two paper sheets */
