@@ -31,7 +31,7 @@
       --w: min(1144px, calc(100% - 96px));
     }
     html { scroll-behavior: auto; }
-    body { counter-reset: sec; font-size: 19px; line-height: 1.55; overflow-x: hidden; }
+    body { counter-reset: sec; font-size: 19px; line-height: 1.55; overflow-x: clip; }
 
     a { color: var(--amber); }
     a:visited { color: var(--clay); }
@@ -116,7 +116,10 @@
     .sheet.draft .tag { color: rgba(10,14,20,0.72); padding-bottom: 20px; margin-bottom: 36px; border-bottom: 1px solid rgba(10,14,20,0.2); }
     .sheet.draft p { font-family: var(--serif); font-size: 20px; line-height: 1.62; color: var(--ink); margin: 0 0 18px; max-width: none; }
     .sheet.draft p:last-child { margin-bottom: 0; margin-top: 32px; }
-    .sheet.draft mark { background: var(--amber); color: var(--ink); padding: 1px 6px; font-weight: 600; font-family: var(--sans); font-size: 0.82em; }
+    .sheet.draft mark { background: linear-gradient(var(--amber), var(--amber)) 0 0 / 100% 100% no-repeat; color: var(--ink); padding: 1px 6px; font-weight: 600; font-family: var(--sans); font-size: 0.82em; }
+    .js .rv:not(.in) .sheet.draft mark { background-size: 0% 100%; }
+    .rv .sheet.draft mark { transition: background-size 700ms var(--ease) 700ms; }
+    @media (min-width: 961px) { .sheet.draft { margin-right: calc((100vw - min(1144px, 100vw - 96px)) / -2); padding-right: calc(72px + (100vw - min(1144px, 100vw - 96px)) / 2); } }
     .after-sample { margin-top: 40px !important; }
 
 
@@ -132,11 +135,13 @@
     .paper :focus-visible { outline-color: var(--ink); }
 
     /* closing */
-    .cta-band { width: var(--w); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 72px; padding: 112px 0 120px; border-top: 1px solid var(--line); }
-    .cta-band h3 { grid-column: 1; font-family: var(--mono); font-weight: 400; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay); margin: 8px 0 0; }
-    .cta-band p { grid-column: 2; font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -0.03em; color: var(--paper); max-width: 18em; margin: 0 0 44px; }
+    .cta-band { width: var(--w); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 72px; padding: 112px 0 120px; }
+    .cta-band h3 { grid-column: 1; font-family: var(--mono); font-weight: 400; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(10,14,20,0.72); margin: 8px 0 0; }
+    .cta-band p { grid-column: 2; font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -0.03em; color: var(--ink); max-width: 18em; margin: 0 0 44px; }
     .cta-band .btn { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; background: var(--amber); color: var(--ink) !important; font-weight: 600; font-size: 17px; border-radius: 0; text-decoration: none; transition: background 240ms var(--ease); }
-    .cta-band .btn:hover { background: var(--paper); }
+    .cta-band .btn:hover { background: var(--ink); color: var(--paper) !important; }
+    .band.close { border-top: none; }
+    .band.paper + .sec.small { border-top: none; }
 
     .sec p.fine { font-size: 15px; color: var(--t-muted); max-width: 70ch; }
     .sec.small { padding: 48px 0 24px; display: block; }
@@ -153,7 +158,8 @@
     .rv { transition: opacity 520ms var(--ease), transform 520ms var(--ease); }
     @media (prefers-reduced-motion: reduce) {
       .js .rv:not(.in) { opacity: 1; transform: none; }
-      .rv, .hero-cta, .btn, .nav-cta { transition: none; }
+      .rv, .hero-cta, .btn, .nav-cta, .rv .sheet.draft mark { transition: none; }
+      .js .rv:not(.in) .sheet.draft mark { background-size: 100% 100%; }
     }
 
     @media (max-width: 960px) {
@@ -328,11 +334,13 @@
   <p class="pull">I’m Boubacar Barry, founder of Catalyst Works in Salt Lake City, Utah. I have 10 years in global HR leadership for a Fortune 100 company, most recently four years in Dubai. I speak English and French.</p>
 </section>
 
+<div class="band paper close">
 <section class="cta-band rv">
   <h3>Next step</h3>
   <p>Reply with the task you’d pick. If it’s a fit, we’ll set up the 15-minute call.</p>
   <a href="mailto:hello@catalystworks.consulting?subject=First%20Draft%20Session&body=The%20task%20I%E2%80%99d%20pick%3A" class="btn">Email the task you’d pick</a>
 </section>
+</div>
 
 <section class="sec small">
   <p class="fine">Catalyst Works is independent. It is not affiliated with, endorsed by or sponsored by Anthropic.</p>
