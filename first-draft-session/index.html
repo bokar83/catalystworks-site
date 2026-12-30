@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0E14">
+  <meta name="robots" content="noindex,nofollow">
+  <title>First Draft Session . Catalyst Works</title>
+  <meta name="description" content="One weekly writing task, set up in your own Claude account and working before we finish.">
+  <link rel="icon" type="image/jpeg" href="../CatalystWorks_logo.jpg">
+  <link rel="canonical" href="https://catalystworks.consulting/first-draft-session/">
+
+  <meta property="og:title" content="First Draft Session">
+  <meta property="og:description" content="One weekly writing task, set up in your own Claude account and working before we finish.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://catalystworks.consulting/first-draft-session/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/lens-pages.css">
+
+  <style>
+    /* First Draft Session page. Built on lens-pages.css tokens. */
+    a { color: var(--amber); }
+    a:visited { color: #D9B48A; }
+    a:hover { color: var(--paper); }
+    a:active { color: var(--paper); }
+    .nav a, .nav-drawer a, footer a, .hero-cta, .btn { color: inherit; }
+
+    .fds-hero { max-width: 960px; margin: 0 auto; padding: 128px 32px 28px; position: relative; }
+    .fds-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 30%, rgba(232,166,107,0.12), transparent 55%); pointer-events: none; }
+    .fds-hero > * { position: relative; }
+    .fds-hero h1 { font-family: var(--serif); font-size: clamp(42px, 6.4vw, 78px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.02; color: var(--paper); margin: 14px 0 22px; }
+    .fds-hero .lede { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 27px); line-height: 1.35; color: var(--paper); max-width: 30ch; margin-bottom: 20px; }
+    .fds-hero .lede b { font-weight: 600; }
+    .fds-hero p.sub { font-size: 17px; line-height: 1.6; color: var(--t-mid); max-width: 56ch; margin-bottom: 14px; }
+    .hero-cta-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 26px; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 12px; background: var(--amber); color: var(--ink) !important; font-weight: 700; font-size: 15.5px; transition: transform 220ms var(--ease), box-shadow 280ms; min-height: 48px; }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(232,166,107,0.32); }
+    .hero-price { font-family: var(--mono); font-size: 12.5px; color: var(--t-muted); letter-spacing: 0.03em; }
+    .hero-price b { color: var(--paper); font-weight: 600; }
+
+    /* deliverables: ruled list, no cards */
+    .gets { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 0; max-width: 780px; }
+    .gets li { position: relative; padding: 16px 0 16px 40px; border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.5; color: var(--t-mid); }
+    .gets li:first-child { border-top: none; }
+    .gets li::before { content: ''; position: absolute; left: 6px; top: 21px; width: 11px; height: 11px; border-right: 2px solid var(--amber); border-bottom: 2px solid var(--amber); transform: rotate(45deg); background: none; }
+    .gets li b { color: var(--paper); font-weight: 600; }
+
+    /* the sample: typed notes on the left, the draft on the right, as two paper sheets */
+    .sample { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; margin-top: 18px; align-items: start; }
+    .sheet { border-radius: 10px; padding: 22px 24px 24px; position: relative; }
+    .sheet .tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; display: block; }
+    .sheet.typed { background: rgba(245,239,226,0.04); border: 1px dashed rgba(245,239,226,0.28); }
+    .sheet.typed .tag { color: var(--t-muted); }
+    .sheet.typed p { font-family: var(--mono); font-size: 13.5px; line-height: 1.7; color: var(--t-mid); margin: 0; }
+    .sheet.draft { background: linear-gradient(160deg, #F8F3E9 0%, #EFE6D4 100%); color: #17222E; box-shadow: 0 30px 60px rgba(0,0,0,0.45); transform: rotate(-0.6deg); }
+    .sheet.draft .tag { color: #8A5A2B; }
+    .sheet.draft p { font-size: 15px; line-height: 1.6; color: #1D2A36; margin: 0 0 12px; max-width: none; }
+    .sheet.draft p:last-child { margin-bottom: 0; }
+    .sheet.draft mark { background: #F3D9A8; color: #6A3E10; border-radius: 3px; padding: 0 4px; font-weight: 600; }
+    .after-sample { margin-top: 22px; }
+
+    /* how it goes: numbered timeline */
+    .steps { list-style: none; margin: 10px 0 0; padding: 0; max-width: 780px; position: relative; counter-reset: step; }
+    .steps::before { content: ''; position: absolute; left: 15px; top: 14px; bottom: 14px; width: 1px; background: linear-gradient(180deg, var(--amber), var(--line)); }
+    .steps li { counter-increment: step; position: relative; padding: 0 0 24px 56px; font-size: 16.5px; line-height: 1.55; color: var(--t-mid); }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 31px; height: 31px; border-radius: 50%; background: var(--ink); border: 2px solid var(--amber); color: var(--amber); font-family: var(--mono); font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .steps li b { color: var(--paper); font-weight: 600; }
+
+    .price-line { font-family: var(--serif); font-size: clamp(24px, 3.2vw, 34px); line-height: 1.2; color: var(--paper); font-weight: 600; letter-spacing: -0.015em; margin: 6px 0 12px; }
+    .price-line b { color: var(--amber); font-weight: 600; }
+
+    .not-covered { list-style: none; padding: 0; margin: 8px 0 0; max-width: 780px; }
+    .not-covered li { position: relative; padding: 10px 0 10px 28px; color: var(--t-mid); font-size: 16px; line-height: 1.5; border-top: 1px solid var(--line); }
+    .not-covered li:first-child { border-top: none; }
+    .not-covered li::before { content: '-'; position: absolute; left: 6px; color: var(--t-dim); font-weight: 700; background: none; width: auto; height: auto; top: 10px; }
+
+    .cta-strip .btn { color: var(--ink) !important; }
+    .fine { font-size: 13.5px; color: var(--t-muted); line-height: 1.6; max-width: 70ch; }
+
+    @media (max-width: 760px) {
+      .fds-hero { padding: 104px 22px 20px; }
+      .sample { grid-template-columns: 1fr; }
+      .sheet.draft { transform: none; }
+    }
+    @media (max-width: 480px) {
+      .fds-hero { padding: 96px 20px 16px; }
+      .section { padding: 40px 20px; }
+      .hero-cta { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../index" class="brand">
+      <img src="../CatalystWorks_logo.jpg" alt="Catalyst Works" width="32" height="32" decoding="async">
+      <span>Catalyst<span class="accent">Works</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../services">All services</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="../index#method">Method</a>
+      <a href="../signal">The Weekly Signal</a>
+      <a href="../governance">AI Governance</a>
+    </div>
+    <a href="mailto:hello@catalystworks.consulting?subject=First%20Draft%20Session" class="nav-cta">Pick your task</a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><span></span></button>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="nav-drawer" hidden>
+  <a href="../index">Home</a>
+  <a href="../services">All services</a>
+  <a href="/portfolio/">Portfolio</a>
+  <a href="../index#method">The method</a>
+  <a href="../signal">The Weekly Signal</a>
+  <a href="../governance">AI Governance</a>
+  <a href="mailto:hello@catalystworks.consulting?subject=First%20Draft%20Session" class="nav-drawer-cta">Pick your task</a>
+</div>
+
+<script>
+(function(){
+  var btn = document.querySelector('.nav-toggle');
+  var drawer = document.getElementById('nav-drawer');
+  if (!btn || !drawer) return;
+  drawer.hidden = false;
+  btn.addEventListener('click', function(){
+    var open = drawer.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  drawer.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      drawer.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+    });
+  });
+})();
+</script>
+
+<header class="fds-hero">
+  <h1>First Draft Session</h1>
+  <p class="lede"><b>One weekly writing task, set up in your own Claude account and working before we finish.</b></p>
+  <p class="sub">You know the one. The Friday client update. The follow-up you owe after every meeting. The proposal that starts from a blank page.</p>
+  <p class="sub">In 90 minutes, we set Claude up to write the first draft of that task from your rough notes, in your firm’s voice. You run it yourself while I watch, first on practice notes and then on your own. Two weeks later I come back, and we fix whatever didn’t hold up.</p>
+  <div class="hero-cta-row">
+    <a href="mailto:hello@catalystworks.consulting?subject=First%20Draft%20Session" class="hero-cta">Email the task you’d pick</a>
+    <div class="hero-price"><b>$500</b> for the first three firms, then $650.</div>
+  </div>
+</header>
+
+<section class="section">
+  <h2>Who it’s for</h2>
+  <p>Owners of advice firms with 2 to 10 people: consultants, recruiters, HR firms and small agencies. You don’t need any technical background. You do need one writing task that comes back every week.</p>
+</section>
+
+<section class="section">
+  <h2>What you have at the end</h2>
+  <ul class="gets">
+    <li><b>One task working.</b> Rough notes go in and a first draft comes out, with a list of what to check before you send it.</li>
+    <li><b>Your firm brief.</b> One page that tells Claude what you do, whom you serve and how you sound.</li>
+    <li><b>Your AI rule.</b> One page for your team on what goes in, what needs your okay and what never goes in.</li>
+    <li><b>Your settings checked.</b> Privacy, laptop and phone.</li>
+    <li><b>A run card.</b> The five steps for next week, on one page.</li>
+    <li><b>A return visit.</b> 30 minutes, two weeks later, already on the calendar.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>What a draft looks like</h2>
+  <p>Imagine if you ran a small firm that helps factories hire supervisors. This example is made up.</p>
+  <div class="sample">
+    <div class="sheet typed">
+      <span class="tag">What you’d type:</span>
+      <p>ok so Maple Street Foods this week. did the 5 supervisor interviews, 3 worth a second round. job ad rewrite went live Tuesday. the exit interview summary is late, I said Wednesday, it’ll be the 14th now, my fault. need Tom to pick two slots</p>
+    </div>
+    <div class="sheet draft">
+      <span class="tag">What you’d get to check and send:</span>
+      <p>Hi Tom,</p>
+      <p>The exit interview summary is late. We said Wednesday, and you’ll have it on the 14th <mark>[confirm]</mark>. That slip is ours.</p>
+      <p>Done this week: we interviewed five supervisors, and three are worth a second round. The new job ad went live Tuesday.</p>
+      <p>What we need from you: please pick two slots for the second interviews by <mark>[when?]</mark>.</p>
+      <p>Thanks, Dana and the Bright Harbor team</p>
+    </div>
+  </div>
+  <p class="after-sample">The brackets are on purpose. Claude marks what your notes didn’t say, so you fill it in before it goes out.</p>
+</section>
+
+<section class="section">
+  <h2>How it goes</h2>
+  <ol class="steps">
+    <li><b>Fit call, 15 minutes, free.</b> We pick the task and check that it’s a fit.</li>
+    <li><b>Your prep, about 30 minutes.</b> You set up your Claude account and app, and gather two emails you’ve already sent and this week’s notes.</li>
+    <li><b>The session, 90 minutes on video.</b> You share your screen and do the typing, so you know how it works when I’m gone. I don’t record it, and I keep what I see private.</li>
+    <li><b>The return visit, 30 minutes.</b> We look at what you really used and fix what broke.</li>
+  </ol>
+</section>
+
+<section class="section">
+  <h2>What it costs</h2>
+  <p class="price-line"><b>$500 for the first three firms, then $650.</b> You pay when you book.</p>
+  <p>Claude is separate, and Anthropic bills you directly. On December 27, 2026 its <a href="https://claude.com/pricing" rel="noopener" target="_blank">price page</a> listed $20 a month for one person, or $25 a seat for a team of two or more.</p>
+</section>
+
+<section class="section">
+  <h2>What it doesn’t cover</h2>
+  <ul class="not-covered">
+    <li>A second task. Get one working first.</li>
+    <li>Anything that sends by itself. A person at your firm reads every draft before it goes out.</li>
+    <li>Work with health records, tax returns or legal files.</li>
+    <li>Custom software or code.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Who does it</h2>
+  <p>I’m Boubacar Barry, founder of Catalyst Works in Salt Lake City, Utah. I have 10 years in global HR leadership for a Fortune 100 company, most recently four years in Dubai. I speak English and French.</p>
+</section>
+
+<section class="cta-strip">
+  <h3>Next step</h3>
+  <p>Reply with the task you’d pick. If it’s a fit, we’ll set up the 15-minute call.</p>
+  <a href="mailto:hello@catalystworks.consulting?subject=First%20Draft%20Session&body=The%20task%20I%E2%80%99d%20pick%3A" class="btn">Email the task you’d pick</a>
+</section>
+
+<section class="section">
+  <p class="fine">Catalyst Works is independent. It is not affiliated with, endorsed by or sponsored by Anthropic.</p>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <a href="../index" class="brand">
+      <img src="../CatalystWorks_logo.jpg" alt="Catalyst Works" width="32" height="32" loading="lazy" decoding="async">
+      <span>Catalyst<span class="accent">Works</span></span>
+    </a>
+    <div class="foot-links">
+      <a href="mailto:hello@catalystworks.consulting">hello@catalystworks.consulting</a>
+      <a href="../services">All services</a>
+      <a href="../governance">AI Governance</a>
+      <a href="https://www.linkedin.com/company/catalyst-works-ai/" rel="noopener" target="_blank">LinkedIn</a>
+    </div>
+    <div class="foot-copy">© 2026 Catalyst Works</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+  var update = function(){ if (window.scrollY > 8) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+})();
+</script>
+</body>
+</html>
