@@ -108,7 +108,7 @@
     .stage-head h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
     .stage-head .imagine { font-size: var(--t-16); line-height: 1.5; color: var(--quiet); max-width: 38em; margin: 0; }
     .sample { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-40); align-items: start; }
-    .sheet { padding: var(--s-32) 36px 36px; }
+    .sheet { padding: var(--s-32) var(--s-40) var(--s-40); }
     .sheet .tag { display: block; font-family: var(--mono); font-size: var(--t-13); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: var(--s-20); line-height: 1.3; }
     .sheet.typed { border: 1px dashed var(--dash); }
     .sheet.typed .tag { color: var(--quiet); }
@@ -117,7 +117,7 @@
     html.scrolly .src { background-size: calc(var(--u, 0) * 100%) 0.32em; }
     .sheet.draft { background: var(--sheet); border: 1px solid var(--rule); }
     .sheet.draft .tag { color: var(--accent); }
-    .sheet.draft p { font-family: var(--serif); font-size: min(22px, max(16px, 2.75vh)); line-height: 1.6; color: var(--ink); margin: 0 0 14px; }
+    .sheet.draft p { font-family: var(--serif); font-size: min(22px, max(16px, 2.75vh)); line-height: 1.6; color: var(--ink); margin: 0 0 var(--s-16); }
     .sheet.draft p:last-child { margin-bottom: 0; }
     .sheet.draft mark { background: linear-gradient(var(--accent-lt), var(--accent-lt)) no-repeat 0 100% / 100% 100%; color: var(--ink); padding: 0 var(--s-4); margin: 0 -4px; font-family: var(--sans); font-weight: 600; font-size: 0.82em; }
     html.scrolly .sheet.draft mark { background-size: var(--m, 0%) 100%; }
@@ -140,7 +140,7 @@
     .offer p.sub { font-size: var(--t-20); line-height: 1.6; color: var(--body); margin: 0 0 var(--s-20); max-width: 34em; }
     .offer .hero-price { border-top: 1px solid var(--accent); padding-top: var(--s-20); font-family: var(--serif); font-size: clamp(20px, 2vw, 26px); line-height: 1.3; color: var(--quiet); }
     .offer .hero-price b { display: block; font-weight: 600; font-size: clamp(84px, 11vw, 164px); line-height: 0.92; letter-spacing: -0.045em; color: var(--ink); margin-bottom: var(--s-12); }
-    .btn, .btn:visited, .hero-cta, .hero-cta:visited { display: inline-flex; align-items: center; min-height: 52px; padding: 14px var(--s-24); background: var(--ink); color: var(--paper); border-radius: 0; font-family: var(--sans); font-weight: 600; font-size: var(--t-17); text-decoration: none; transition: background 240ms var(--ease); }
+    .btn, .btn:visited, .hero-cta, .hero-cta:visited { display: inline-flex; align-items: center; min-height: 52px; padding: var(--s-16) var(--s-24); background: var(--ink); color: var(--paper); border-radius: 0; font-family: var(--sans); font-weight: 600; font-size: var(--t-17); text-decoration: none; transition: background 240ms var(--ease); }
     .btn:hover, .hero-cta:hover { background: var(--accent); color: var(--paper); }
     .btn:active, .hero-cta:active { background: var(--accent); color: var(--paper); }
     .offer .hero-cta { margin-top: var(--s-12); }
@@ -170,7 +170,7 @@
 
     .costsec { background: var(--deep); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: var(--s-112) 0 var(--s-120); }
     .costsec h2 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: var(--s-32); }
-    .costsec .price-line { font-size: var(--t-21); line-height: 1.5; color: var(--body); max-width: 30em; margin-bottom: 28px; }
+    .costsec .price-line { font-size: var(--t-21); line-height: 1.5; color: var(--body); max-width: 30em; margin-bottom: var(--s-32); }
     .costsec .price-line b { display: block; font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 4vw, 56px); line-height: 1.08; letter-spacing: -0.03em; color: var(--ink); max-width: 16em; margin-bottom: var(--s-20); }
     .costsec p.claude { font-size: var(--t-16); line-height: 1.6; color: var(--quiet); max-width: 40em; border-top: 1px solid var(--rule); padding-top: var(--s-20); margin: 0; }
 
@@ -213,13 +213,13 @@
     /* TABLET */
     @media (max-width: 960px) {
       .fds-hero .wrap, .offer .wrap { grid-template-columns: 1fr; }
-      .fds-hero .lede { margin-top: 28px; }
+      .fds-hero .lede { margin-top: var(--s-32); }
       .stage-head { flex-direction: column; align-items: start; gap: var(--s-12); }
       .sample { grid-template-columns: 1fr; gap: var(--s-20); }
       .offer .hero-price { margin-top: var(--s-48); }
       .gets { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr 1fr; row-gap: var(--s-56); }
-      .notsec .wrap, .who-grid, .cta-band { grid-template-columns: 1fr; row-gap: 28px; }
+      .notsec .wrap, .who-grid, .cta-band { grid-template-columns: 1fr; row-gap: var(--s-32); }
       .not-covered { columns: 1; }
       .cta-band h3, .cta-band p, .close .btn { grid-column: 1; }
       .photo-slot { aspect-ratio: 4 / 3; }
@@ -228,7 +228,7 @@
     @media (max-width: 760px) {
       :root { --w: calc(100% - 40px); --nav-h: 68px; }
       body { font-size: var(--t-17); }
-      .fds-hero { padding: calc(var(--nav-h) + 28px) 0 28px; }
+      .fds-hero { padding: calc(var(--nav-h) + var(--s-32)) 0 var(--s-32); }
       .fds-hero h1 { font-size: clamp(54px, 16.5vw, 84px); }
       .fds-hero .lede { font-size: var(--t-22); margin-top: var(--s-20); }
       .stage-pin { padding: var(--s-24) 0 var(--s-40); }
@@ -250,12 +250,12 @@
       .foryou p.lead { font-size: var(--t-31); line-height: 1.18; }
       .getsec { padding: var(--s-56) 0 var(--s-24); }
       .getsec h2 { margin-bottom: var(--s-32); font-size: var(--t-30); }
-      .gets li { padding: var(--s-16) 0 28px; }
+      .gets li { padding: var(--s-16) 0 var(--s-32); }
       .gets li b { font-size: var(--t-23); }
       .stepsec { padding: var(--s-88) 0 var(--s-80); }
       .stepsec h2 { margin-bottom: var(--s-40); font-size: var(--t-30); }
       .steps { grid-template-columns: 1fr; row-gap: 0; }
-      .steps li { display: grid; grid-template-columns: 72px 1fr; column-gap: var(--s-12); padding: var(--s-20) 0 28px; }
+      .steps li { display: grid; grid-template-columns: 72px 1fr; column-gap: var(--s-12); padding: var(--s-20) 0 var(--s-32); }
       .steps li::before { font-size: var(--t-64); margin: 0; grid-row: 1 / span 2; }
       .costsec { padding: var(--s-72) 0 var(--s-80); }
       .costsec .price-line b { font-size: var(--t-34); }
@@ -266,7 +266,7 @@
       .who-grid { row-gap: var(--s-32); }
       .whosec p.pull { font-size: var(--t-25); }
       .close { padding: var(--s-88) 0 var(--s-40); }
-      .cta-band p { font-size: var(--t-34); margin-bottom: 36px; }
+      .cta-band p { font-size: var(--t-34); margin-bottom: var(--s-40); }
       .close .fine { margin-top: var(--s-64); }
     }
     @media (prefers-reduced-motion: reduce) {
