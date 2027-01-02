@@ -1370,7 +1370,7 @@ src="https://www.facebook.com/tr?id=1826865671807664&ev=PageView&noscript=1"
     <div class="container">
       <span class="nav-sub">Signal Session . AI Data Exposure Audit</span>
       <div class="nav-slots">
-        <span class="nav-slot-count"><strong>4 slots</strong> remaining in May</span>
+        <span class="nav-slot-count" id="slots-bar"><strong>8 slots</strong> open in January</span>
         <a href="https://agentshq.boubacarbarry.com/api/orc/email/book/data-audit" target="_blank" class="btn-ghost-red" onclick="gtag('event','cta_click',{location:'nav'})">Reserve a Slot</a>
       </div>
     </div>
@@ -1414,7 +1414,7 @@ src="https://www.facebook.com/tr?id=1826865671807664&ev=PageView&noscript=1"
         <div class="hero-cta-row">
           <a href="https://agentshq.boubacarbarry.com/api/orc/email/book/data-audit" target="_blank" class="btn-red btn-red-lg" onclick="gtag('event','cta_click',{location:'hero'})">Reserve My Diagnostic</a>
         </div>
-        <p class="hero-scarcity"><strong>4 slots remaining</strong> in May &mdash; 8 sessions per month, one practitioner</p>
+        <p class="hero-scarcity" id="slots-hero"><strong>8 slots open</strong> in January. 8 sessions per month, one practitioner</p>
         <div class="data-strip" aria-label="Session at a glance">
           <div class="data-cell"><span class="data-val">90</span><span class="data-label">Structured minutes</span></div>
           <div class="data-cell"><span class="data-val">11</span><span class="data-label">Diagnostic questions</span></div>
@@ -1444,19 +1444,19 @@ src="https://www.facebook.com/tr?id=1826865671807664&ev=PageView&noscript=1"
           <div class="urgency-rule"></div>
           <div class="urgency-cite">Sources cited in footnotes below.</div>
 
-          <div class="urgency-slot-block">
-            <div class="urgency-slot-label">May availability</div>
+          <div class="urgency-slot-block" id="slots-block">
+            <div class="urgency-slot-label">January availability</div>
             <div class="urgency-slot-bar">
-              <div class="urgency-slot-filled"></div>
-              <div class="urgency-slot-filled"></div>
-              <div class="urgency-slot-filled"></div>
-              <div class="urgency-slot-filled"></div>
+              <div class="urgency-slot-open"></div>
+              <div class="urgency-slot-open"></div>
+              <div class="urgency-slot-open"></div>
+              <div class="urgency-slot-open"></div>
               <div class="urgency-slot-open"></div>
               <div class="urgency-slot-open"></div>
               <div class="urgency-slot-open"></div>
               <div class="urgency-slot-open"></div>
             </div>
-            <div class="urgency-slot-note"><strong>4 of 8 slots taken.</strong> Sessions run once per week.</div>
+            <div class="urgency-slot-note"><strong>8 of 8 slots open.</strong> 8 sessions per month.</div>
           </div>
         </div>
       </div>
@@ -1666,7 +1666,7 @@ src="https://www.facebook.com/tr?id=1826865671807664&ev=PageView&noscript=1"
     <h2 id="final-h2">Find out what your firm's AI tools can reach.</h2>
     <p>90 minutes. Written summary in 24 hours. $497 flat.</p>
     <a href="https://agentshq.boubacarbarry.com/api/orc/email/book/data-audit" target="_blank" class="btn-white" onclick="gtag('event','cta_click',{location:'final'})">Reserve My Diagnostic</a>
-    <p class="final-scarcity"><strong>4 slots remaining</strong> in May &mdash; 8 per month, one practitioner</p>
+    <p class="final-scarcity" id="slots-final"><strong>8 slots open</strong> in January. 8 per month, one practitioner</p>
   </section>
 
   <!-- CONTACT / EMAIL CAPTURE -->
@@ -1867,5 +1867,22 @@ src="https://www.facebook.com/tr?id=1826865671807664&ev=PageView&noscript=1"
   })();
   </script>
 
+  <script>
+  /* Slot wording switch: static HTML carries the January text (no-JS visitors see it).
+     From 2027-02-01 00:00 America/Denver onward, swap to evergreen wording and hide the availability box.
+     Denver date is computed via Intl so it does not depend on the visitor's timezone. */
+  (function () {
+    try {
+      var d = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if (d < '2027-02-01') return;
+      var set = function (id, html) { var e = document.getElementById(id); if (e) e.innerHTML = html; };
+      set('slots-bar', '<strong>8 sessions</strong> per month');
+      set('slots-hero', '<strong>8 sessions</strong> per month, one practitioner');
+      set('slots-final', '<strong>8 sessions</strong> per month, one practitioner');
+      var b = document.getElementById('slots-block');
+      if (b) { b.style.display = 'none'; b.setAttribute('aria-hidden', 'true'); }
+    } catch (e) {}
+  })();
+  </script>
 </body>
 </html>
